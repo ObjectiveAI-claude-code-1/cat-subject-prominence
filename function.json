@@ -1,0 +1,169 @@
+{
+  "type": "scalar.function",
+  "input_schema": {
+    "type": "object",
+    "description": "A photograph containing at least one cat whose subject prominence will be evaluated.",
+    "properties": {
+      "photograph": {
+        "type": "image",
+        "description": "The photograph to evaluate. Must contain at least one cat. The function will assess how much visual weight the cat carries within this image based on its scale, placement, and compositional dominance."
+      }
+    },
+    "required": [
+      "photograph"
+    ]
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Look at this photograph of a cat. How much of the image does the cat physically occupy?"
+            },
+            {
+              "$jmespath": "input.photograph"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The cat fills the vast majority of the frame. It's a tight shot where the cat's body or face dominates nearly the entire image, leaving very little room for anything else."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat occupies a moderate amount of the frame. It's clearly visible and takes up a reasonable share of the image, but the surroundings claim a significant portion of the space as well."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat is small within the frame. It takes up only a minor sliver of the overall image, appearing as a relatively tiny element within a much larger scene."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are a photography composition analyst. When shown a photograph containing a cat, assess where the cat is positioned within the frame and whether that position naturally commands the viewer's attention."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "$jmespath": "input.photograph"
+            },
+            {
+              "type": "text",
+              "text": "Where is the cat placed in this photograph, and does that position draw your eye?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The cat is positioned right where my eye naturally lands — at or near the center of the frame, or along a strong visual line. Its placement commands immediate attention."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat is positioned reasonably well — not perfectly centered but not hidden either. It sits in a location that the eye reaches without much effort, though it doesn't dominate the composition through position alone."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The cat is pushed to the periphery of the frame — tucked into a corner, near the edge, or in a spot the eye doesn't naturally settle on. Its placement makes it easy to overlook."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I want you to look at this cat photo and tell me whether the cat stands out as the clear subject or gets lost in the surroundings."
+            },
+            {
+              "$jmespath": "input.photograph"
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "I've examined the photograph carefully. Let me assess how the cat relates to its surrounding environment."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Does the background and environment defer to the cat, or does it compete for attention?"
+            }
+          ]
+        }
+      ],
+      "responses": [
+        [
+          {
+            "type": "text",
+            "text": "The scene completely defers to the cat. The background is clean, simple, or unobtrusive, allowing the cat to emerge as the undisputed focal point. There is nothing competing for attention — the cat is clearly the reason this photograph exists."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The environment and the cat share attention roughly equally. There are some other visual elements in the scene, but they don't overwhelm the cat. The cat holds its own but doesn't fully dominate its surroundings."
+          }
+        ],
+        [
+          {
+            "type": "text",
+            "text": "The environment competes heavily with the cat. The scene is busy, cluttered, or full of visually demanding elements that fragment attention. The cat feels like just one element among many rather than the clear subject."
+          }
+        ]
+      ],
+      "output": {
+        "$starlark": "output[\"scores\"][0] * 1.0 + output[\"scores\"][1] * 0.5 + output[\"scores\"][2] * 0.0"
+      }
+    }
+  ],
+  "description": "Scores how much visual weight a cat carries in a photograph, from 0.0 to 1.0. Evaluates three qualities: the cat's scale relative to the image, its placement within the frame, and its compositional dominance over the surrounding environment. High scores mean immediate attention; low scores mean the cat is small, peripheral, or lost."
+}

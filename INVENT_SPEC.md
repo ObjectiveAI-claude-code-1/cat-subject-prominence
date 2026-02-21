@@ -1,0 +1,7 @@
+Evaluate the subject prominence of the cat in the photograph. Score how much visual weight the cat carries within the frame — its scale relative to the overall image, how much of the composition it occupies, and whether its placement gives it natural command over the viewer's attention.
+
+A cat that fills the frame or dominates the composition is impossible to overlook and scores highly. A cat that is small, marginal, or tucked into a corner of a much larger scene scores poorly, because the viewer must search the image to locate it rather than having it register immediately.
+
+Prominence is primarily about size and position. A close-up portrait of a cat's face has maximum prominence. A wide landscape where the cat is a distant speck has almost none. However, a cat does not need to fill the entire frame to score well — a modestly sized cat placed at the compositional center of attention, where the geometry of the image naturally guides the eye, can still carry strong visual weight.
+
+Score near 1.0 when the cat fills or dominates the frame, commanding immediate attention through its scale and placement. Score near 0.0 when the cat is small, peripheral, or lost within a much larger scene that overwhelms it.
